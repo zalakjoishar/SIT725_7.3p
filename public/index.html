@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Alert Board</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22 fill=%22%232dd4bf%22%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Join screen: asks for a name before connecting the user to the board -->
+  <div id="joinOverlay" class="overlay">
+    <form id="joinForm" class="join-card" autocomplete="off">
+      <div class="logo-mark big">◈</div>
+      <h1>Live Alert Board</h1>
+      <p>Real-time security alerts for the whole team. Enter your name to join the board.</p>
+      <label for="joinName">Your name</label>
+      <input id="joinName" maxlength="30" placeholder="e.g. Zalak" required>
+      <p id="joinError" class="form-error" role="alert"></p>
+      <button type="submit" class="btn primary wide">Join board</button>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="logo-mark">◈</span> Live<span class="accent">Alert</span>Board</div>
+    <div id="threat" class="threat calm" title="Pushed by the server every 5 seconds">
+      <span class="pulse"></span>
+      <span>Threat level</span>
+      <strong id="threatLevel">CALM</strong>
+      <span id="threatScore" class="muted">score 0</span>
+    </div>
+    <div class="topbar-right">
+      <span id="connStatus" class="conn offline">● Offline</span>
+      <span id="me" class="me"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="side">
+      <section class="panel">
+        <h2>Raise an alert</h2>
+        <form id="alertForm" autocomplete="off" novalidate>
+          <label for="title">What happened?</label>
+          <input id="title" maxlength="80" placeholder="e.g. Phishing email sent to finance team">
+          <label for="category">Category</label>
+          <select id="category">
+            <option>Phishing</option><option>Suspicious login</option><option>Malware</option>
+            <option>Data leak</option><option>Other</option>
+          </select>
+          <label>Severity</label>
+          <div class="sev-picker" id="sevPicker">
+            <button type="button" data-sev="Low" class="sev-btn low">Low</button>
+            <button type="button" data-sev="Medium" class="sev-btn medium active">Medium</button>
+            <button type="button" data-sev="High" class="sev-btn high">High</button>
+            <button type="button" data-sev="Critical" class="sev-btn critical">Critical</button>
+          </div>
+          <ul id="formErrors" class="form-error" role="alert"></ul>
+          <button type="submit" class="btn primary wide">Broadcast alert</button>
+        </form>
+        <p id="typing" class="typing"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Online now <span id="onlineCount" class="count-pill">0</span></h2>
+        <ul id="onlineList" class="online-list"></ul>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="stats">
+        <div class="stat"><span id="statOpen" class="num">0</span><span>Open</span></div>
+        <div class="stat"><span id="statAck" class="num">0</span><span>Acknowledged</span></div>
+        <div class="stat"><span id="statResolved" class="num">0</span><span>Resolved</span></div>
+        <div class="stat sev-stat">
+          <div class="sev-bars" id="sevBars"></div>
+          <span>Unresolved by severity</span>
+        </div>
+      </div>
+
+      <div class="feed-head">
+        <h2>Live feed</h2>
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="ALL">All</button>
+          <button class="tab" data-filter="OPEN">Open</button>
+          <button class="tab" data-filter="ACKNOWLEDGED">Acknowledged</button>
+          <button class="tab" data-filter="RESOLVED">Resolved</button>
+        </div>
+      </div>
+      <ul id="feed" class="feed"></ul>
+      <p id="emptyFeed" class="empty">No alerts yet. When anyone raises one, it appears here instantly.</p>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Served automatically by the Socket.IO server -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

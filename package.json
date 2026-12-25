@@ -1,0 +1,22 @@
+{
+  "name": "live-alert-board",
+  "version": "1.0.0",
+  "description": "SIT725 7.3P - real-time security alert board built with Express and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "mocha"
+  },
+  "author": "Zalak Joishar (S226560291)",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "socket.io-client": "^4.8.4",
+    "supertest": "^7.3.2"
+  }
+}
